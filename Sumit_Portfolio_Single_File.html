@@ -33,7 +33,6 @@
 
   ::selection{ background:var(--teal); color:#04141a; }
 
-  
   body::before{
     content:"";
     position:fixed; inset:0;
@@ -62,7 +61,6 @@
     display:inline-block;
   }
 
-  
   nav{
     position:fixed; top:0; left:0; right:0; z-index:50;
     display:flex; align-items:center; justify-content:space-between;
@@ -82,11 +80,9 @@
     letter-spacing:0.04em; transition:color .2s;
   }
   .navlinks a:hover{ color:var(--teal); }
-  .navlinks{ }
   @media (max-width:720px){ .navlinks{ display:none; } }
 
   section{ position:relative; z-index:1; padding:120px clamp(20px,6vw,90px); }
-
 
   .hero{
     min-height:100vh;
@@ -120,6 +116,7 @@
     padding:14px 26px; border-radius:2px; border:1px solid var(--teal);
     color:var(--teal); cursor:pointer; transition:all .25s ease;
     display:inline-flex; align-items:center; gap:10px;
+    background:transparent;
   }
   .btn.solid{ background:var(--teal); color:#04141a; font-weight:700; }
   .btn.solid:hover{ box-shadow:0 0 26px rgba(94,234,212,0.45); transform:translateY(-2px); }
@@ -132,11 +129,7 @@
   .dot{ width:8px; height:8px; border-radius:50%; background:var(--teal); box-shadow:0 0 10px var(--teal); animation:pulse 2s infinite; }
   @keyframes pulse{ 0%,100%{ opacity:1;} 50%{ opacity:.35; } }
 
-  
-  .cube-stage{
-    display:flex; align-items:center; justify-content:center;
-    height:420px;
-  }
+  .cube-stage{ display:flex; align-items:center; justify-content:center; height:420px; }
   .cube-wrap{
     width:200px; height:200px;
     position:relative;
@@ -156,6 +149,8 @@
     gap:8px;
     font-family:var(--mono);
     backdrop-filter: blur(2px);
+    text-align:center;
+    padding:0 10px;
   }
   .face .tag{ font-size:0.65rem; color:var(--muted); letter-spacing:0.1em; }
   .face .lbl{ font-size:1.05rem; color:var(--text); font-weight:700; }
@@ -166,13 +161,11 @@
   .face.top   { transform: rotateX(90deg) translateZ(100px); }
   .face.bottom{ transform: rotateX(-90deg) translateZ(100px); }
 
-  /* ---------- SECTION HEADS ---------- */
   .sec-head{ margin-bottom:52px; max-width:60ch; }
   .sec-head h2{
     font-size:clamp(1.8rem,3vw,2.6rem); font-weight:800; letter-spacing:-0.01em; margin-top:14px;
   }
 
-  /* ---------- ABOUT ---------- */
   .about-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:60px; }
   @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; } }
   .about-grid p{ color:var(--muted); line-height:1.8; font-size:1rem; margin-bottom:16px; }
@@ -185,28 +178,24 @@
   .fact .num{ font-family:var(--mono); color:var(--teal); font-size:1.6rem; font-weight:700; }
   .fact .cap{ color:var(--muted); font-size:0.8rem; margin-top:6px; }
 
-  /* ---------- SKILLS ---------- */
-  .skills-grid{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px;
-  }
+  .skills-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
   .skill-card{
     border:1px solid var(--line); background:var(--panel);
-    padding:24px; transform-style:preserve-3d;
+    padding:24px; transform-style:preserve-3d; cursor:pointer;
     transition:transform .3s ease, box-shadow .3s ease, border-color .3s;
   }
-  .skill-card:hover{
-    border-color:var(--amber);
-    box-shadow:0 20px 40px -20px rgba(0,0,0,0.6);
-  }
+  .skill-card:hover{ border-color:var(--amber); box-shadow:0 20px 40px -20px rgba(0,0,0,0.6); }
   .skill-card h3{
     font-family:var(--mono); font-size:0.82rem; letter-spacing:0.06em;
     color:var(--amber); text-transform:uppercase; margin-bottom:14px;
+    display:flex; align-items:center; justify-content:space-between;
   }
+  .skill-card h3 .hint{ font-size:0.62rem; color:var(--muted); text-transform:none; letter-spacing:0; }
   .skill-card ul{ list-style:none; display:flex; flex-direction:column; gap:8px; }
   .skill-card li{ color:var(--text); font-size:0.92rem; display:flex; align-items:center; gap:10px; }
   .skill-card li::before{ content:"▹"; color:var(--teal); }
 
-  /* ---------- PROJECTS ---------- */
+  /* ---------- PROJECTS (clickable) ---------- */
   .projects{ display:flex; flex-direction:column; gap:26px; }
   .proj-card{
     border:1px solid var(--line);
@@ -215,9 +204,11 @@
     display:grid; grid-template-columns: 90px 1fr; gap:26px;
     transform-style:preserve-3d;
     transition:transform .15s ease-out, border-color .3s;
-    cursor:default;
+    cursor:pointer;
+    position:relative;
   }
   .proj-card:hover{ border-color:var(--teal); }
+  .proj-card:focus-visible{ border-color:var(--teal); }
   @media (max-width:700px){ .proj-card{ grid-template-columns:1fr; } }
   .proj-index{
     font-family:var(--mono); font-size:2.2rem; font-weight:700; color:transparent;
@@ -228,8 +219,15 @@
   .proj-card ul{ list-style:none; display:flex; flex-direction:column; gap:8px; }
   .proj-card li{ color:var(--muted); font-size:0.92rem; line-height:1.5; padding-left:16px; position:relative; }
   .proj-card li::before{ content:"→"; position:absolute; left:0; color:var(--teal); }
+  .view-hint{
+    position:absolute; top:24px; right:28px;
+    font-family:var(--mono); font-size:0.68rem; color:var(--teal);
+    letter-spacing:0.05em; text-transform:uppercase;
+    display:flex; align-items:center; gap:6px; opacity:0.8;
+  }
+  .view-hint svg{ width:12px; height:12px; }
+  @media (max-width:700px){ .view-hint{ position:static; margin-top:14px; } }
 
-  /* ---------- TIMELINE (education + experience) ---------- */
   .timeline{ position:relative; padding-left:36px; }
   .timeline::before{
     content:""; position:absolute; left:6px; top:6px; bottom:6px; width:1px;
@@ -246,7 +244,6 @@
   .tl-item .org{ color:var(--muted); font-size:0.9rem; font-style:italic; }
   .tl-item .desc{ color:var(--muted); font-size:0.88rem; margin-top:8px; line-height:1.6; }
 
-  /* ---------- CERTS + ACHIEVEMENTS ---------- */
   .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:60px; }
   @media (max-width:860px){ .two-col{ grid-template-columns:1fr; } }
   .chip-list{ display:flex; flex-direction:column; gap:14px; }
@@ -257,10 +254,7 @@
   }
   .chip .ico{ color:var(--amber); font-family:var(--mono); font-weight:700; }
 
-  /* ---------- CONTACT ---------- */
-  .contact{
-    text-align:center; padding-bottom:80px;
-  }
+  .contact{ text-align:center; padding-bottom:80px; }
   .contact h2{ font-size:clamp(2rem,4.4vw,3.4rem); font-weight:800; margin:16px 0 26px; }
   .contact-links{ display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-top:30px; }
   .contact-links a{
@@ -286,7 +280,56 @@
     *{ transition:none !important; animation:none !important; }
   }
 
-  a:focus-visible, button:focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+  a:focus-visible, button:focus-visible, .proj-card:focus-visible, .skill-card:focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+
+  /* ---------- DETAIL MODAL ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; z-index:100;
+    background:rgba(6,9,14,0.78);
+    backdrop-filter:blur(6px);
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+    opacity:0; pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  .modal-overlay.open{ opacity:1; pointer-events:auto; }
+  .modal-box{
+    width:min(640px, 100%);
+    max-height:85vh; overflow-y:auto;
+    background:linear-gradient(160deg, var(--panel), var(--bg-2));
+    border:1px solid var(--teal);
+    box-shadow:0 30px 80px -20px rgba(0,0,0,0.7), 0 0 40px rgba(94,234,212,0.08);
+    padding:40px;
+    position:relative;
+    transform:translateY(16px) scale(0.98);
+    transition:transform .28s ease;
+  }
+  .modal-overlay.open .modal-box{ transform:translateY(0) scale(1); }
+  .modal-close{
+    position:absolute; top:20px; right:20px;
+    width:34px; height:34px;
+    border:1px solid var(--line); background:transparent; color:var(--muted);
+    cursor:pointer; font-family:var(--mono); font-size:1.1rem;
+    display:flex; align-items:center; justify-content:center;
+    transition:all .2s;
+  }
+  .modal-close:hover{ border-color:var(--teal); color:var(--teal); }
+  .modal-eyebrow{ font-family:var(--mono); font-size:0.68rem; letter-spacing:0.14em; color:var(--teal); text-transform:uppercase; margin-bottom:14px; }
+  .modal-box h3{ font-size:1.6rem; margin-bottom:10px; padding-right:40px; }
+  .modal-stack{ font-family:var(--mono); font-size:0.78rem; color:var(--amber); margin-bottom:22px; letter-spacing:0.03em; }
+  .modal-box .modal-desc{ color:var(--muted); font-size:0.95rem; line-height:1.7; margin-bottom:24px; }
+  .modal-section-title{
+    font-family:var(--mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--muted); margin-bottom:12px; border-bottom:1px solid var(--line); padding-bottom:8px;
+  }
+  .modal-box ul{ list-style:none; display:flex; flex-direction:column; gap:12px; margin-bottom:24px; }
+  .modal-box li{ color:var(--text); font-size:0.94rem; line-height:1.55; padding-left:20px; position:relative; }
+  .modal-box li::before{ content:"→"; position:absolute; left:0; color:var(--teal); }
+  .modal-tags{ display:flex; flex-wrap:wrap; gap:10px; }
+  .modal-tag{
+    font-family:var(--mono); font-size:0.72rem; border:1px solid var(--line); color:var(--muted);
+    padding:6px 12px;
+  }
 </style>
 </head>
 <body>
@@ -306,7 +349,7 @@
   <div>
     <div class="eyebrow">BCA · Pune, Maharashtra</div>
     <h1>Sumit Ramesh Jadhav —<br>building <span class="accent">secure</span>, useful software.</h1>
-    <p class="lede">A BCA student who likes taking things apart to see how they break — then building them back sturdier. Comfortable across the stack: Python, JS, MySQL, and a growing habit of thinking like an attacker before I ship.</p>
+    <p class="lede">A BCA student who likes taking things apart to see how they break — then building them back sturdier. Comfortable across the stack: Python, JavaScript, MySQL, and a growing habit of thinking like an attacker before I ship.</p>
     <div class="hero-ctas">
       <a href="#projects" class="btn solid">View Projects</a>
       <a href="#contact" class="btn ghost">Get in Touch</a>
@@ -317,10 +360,10 @@
   <div class="cube-stage">
     <div class="cube-wrap" id="cube">
       <div class="face front"><span class="tag">lang</span><span class="lbl">Python</span></div>
-      <div class="face back"><span class="tag">lang</span><span class="lbl">Java</span></div>
+      <div class="face back"><span class="tag">lang</span><span class="lbl">JavaScript</span></div>
       <div class="face right"><span class="tag">db</span><span class="lbl">MySQL</span></div>
       <div class="face left"><span class="tag">lang</span><span class="lbl">C</span></div>
-      <div class="face top"><span class="tag">web</span><span class="lbl">HTML/CSS/JavaScript</span></div>
+      <div class="face top"><span class="tag">web</span><span class="lbl">HTML / CSS</span></div>
       <div class="face bottom"><span class="tag">focus</span><span class="lbl">Security</span></div>
     </div>
   </div>
@@ -377,45 +420,61 @@
 <section id="projects">
   <div class="sec-head reveal">
     <div class="eyebrow">03 · Projects</div>
-    <h2>Three builds, three lessons.</h2>
+    <h2>Three builds, three lessons. <span style="color:var(--muted); font-size:0.55em; font-weight:500;">— click any card for full details</span></h2>
   </div>
   <div class="projects">
-    <div class="proj-card reveal">
+
+    <div class="proj-card reveal" tabindex="0" role="button" data-project="ecommerce">
+      <div class="view-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        View details
+      </div>
       <div class="proj-index">01</div>
       <div>
         <h3>Responsive E-Commerce Website</h3>
         <div class="proj-stack">HTML · CSS · JavaScript</div>
         <ul>
-          <li>Built a fully responsive storefront with working product search and filters.</li>
-          <li>Added an add-to-cart flow backed by local storage, so a cart survives a refresh.</li>
-          <li>Laid out the UI with Flexbox and media queries for a clean cross-device experience.</li>
+          <li>Developed a responsive e-commerce website.</li>
+          <li>Implemented product search and filter functionality.</li>
+          <li>Added add-to-cart feature using local storage.</li>
         </ul>
       </div>
     </div>
-    <div class="proj-card reveal">
+
+    <div class="proj-card reveal" tabindex="0" role="button" data-project="hospital">
+      <div class="view-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        View details
+      </div>
       <div class="proj-index">02</div>
       <div>
         <h3>Hospital Management Website</h3>
         <div class="proj-stack">HTML · CSS · JavaScript</div>
         <ul>
-          <li>Built patient registration and login so records start in the right place.</li>
-          <li>Implemented doctor listings with appointment booking end to end.</li>
-          <li>Designed an admin dashboard for managing records at a glance.</li>
+          <li>Developed a hospital website with patient registration and login system.</li>
+          <li>Implemented doctor listing and appointment booking features.</li>
+          <li>Designed an admin dashboard for managing records.</li>
         </ul>
       </div>
     </div>
-    <div class="proj-card reveal">
+
+    <div class="proj-card reveal" tabindex="0" role="button" data-project="student">
+      <div class="view-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        View details
+      </div>
       <div class="proj-index">03</div>
       <div>
         <h3>Student Management System</h3>
         <div class="proj-stack">Python · MySQL</div>
         <ul>
-          <li>Managed student records with full CRUD operations.</li>
-          <li>Stored and retrieved data through a MySQL backend.</li>
-          <li>Improved everyday data handling and record accuracy.</li>
+          <li>Managed student records efficiently.</li>
+          <li>Performed CRUD operations.</li>
+          <li>Stored and retrieved data using a MySQL database.</li>
         </ul>
       </div>
     </div>
+
   </div>
 </section>
 
@@ -491,6 +550,21 @@
 
 <footer>Sumit Ramesh Jadhav · Pune, Maharashtra · built with HTML / CSS / JS</footer>
 
+<!-- ---------- DETAIL MODAL ---------- -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal-eyebrow" id="modalEyebrow">Project</div>
+    <h3 id="modalTitle"></h3>
+    <div class="modal-stack" id="modalStack"></div>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-section-title">Key Features</div>
+    <ul id="modalFeatures"></ul>
+    <div class="modal-section-title">Tech Used</div>
+    <div class="modal-tags" id="modalTags"></div>
+  </div>
+</div>
+
 <script>
   // Scroll-reveal
   const revealEls = document.querySelectorAll('.reveal');
@@ -502,9 +576,7 @@
   // Mouse-parallax tilt on the hero cube
   const cube = document.getElementById('cube');
   const stage = document.querySelector('.cube-stage');
-  let mouseActive = false;
   stage.addEventListener('mousemove', (e) => {
-    mouseActive = true;
     const rect = stage.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
@@ -512,14 +584,12 @@
     cube.style.transform = `rotateX(${-18 - y*30}deg) rotateY(${x*40}deg)`;
   });
   stage.addEventListener('mouseleave', () => {
-    mouseActive = false;
     cube.style.animationPlayState = 'running';
     cube.style.transform = '';
   });
 
-  // Subtle 3D tilt on project + skill cards based on pointer position
-  const tiltCards = document.querySelectorAll('.proj-card, .skill-card');
-  tiltCards.forEach(card => {
+  // Subtle 3D tilt on project + skill cards
+  document.querySelectorAll('.proj-card, .skill-card').forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const r = card.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width - 0.5;
@@ -528,6 +598,89 @@
     });
     card.addEventListener('mouseleave', () => { card.style.transform = ''; });
   });
+
+  // ---------- PROJECT DETAIL DATA ----------
+  const projectData = {
+    ecommerce: {
+      title: "Responsive E-Commerce Website",
+      stack: "HTML · CSS · JavaScript",
+      desc: "A fully responsive online storefront built to demonstrate a real shopping experience — from browsing products to checking out — without a backend, using client-side storage to persist state.",
+      features: [
+        "Developed a fully responsive e-commerce website that adapts across screen sizes.",
+        "Implemented product search and category/price filter functionality.",
+        "Added an add-to-cart feature using browser local storage, so the cart persists across page reloads.",
+        "Designed a user-friendly interface using Flexbox and media queries for consistent layout on any device.",
+        "Focused on improving overall user experience with a clean, responsive UI."
+      ],
+      tags: ["HTML5", "CSS3", "JavaScript", "Flexbox", "Local Storage", "Responsive Design"]
+    },
+    hospital: {
+      title: "Hospital Management Website",
+      stack: "HTML · CSS · JavaScript",
+      desc: "A web application to digitize routine hospital front-desk operations — patient onboarding, doctor discovery, appointment scheduling, and administrative oversight — in one connected interface.",
+      features: [
+        "Developed a hospital website with a patient registration and login system.",
+        "Implemented a doctor listing page with appointment booking functionality.",
+        "Created appointment management features so bookings can be tracked and updated.",
+        "Designed an admin dashboard for managing patient and appointment records.",
+        "Structured the site so different user roles (patient vs admin) see relevant views."
+      ],
+      tags: ["HTML5", "CSS3", "JavaScript", "Forms & Validation", "Admin Dashboard"]
+    },
+    student: {
+      title: "Student Management System",
+      stack: "Python · MySQL",
+      desc: "A backend-driven records system for managing student data reliably, built to practice real CRUD workflows against a relational database rather than static files.",
+      features: [
+        "Managed student records efficiently through a structured Python application.",
+        "Performed full CRUD (Create, Read, Update, Delete) operations on student data.",
+        "Stored and retrieved data using a MySQL relational database.",
+        "Improved data management and record handling accuracy and speed.",
+        "Applied core DBMS and SQL concepts to keep data consistent and query-friendly."
+      ],
+      tags: ["Python", "MySQL", "DBMS", "CRUD", "SQL Queries"]
+    }
+  };
+
+  const overlay = document.getElementById('modalOverlay');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalStack = document.getElementById('modalStack');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalFeatures = document.getElementById('modalFeatures');
+  const modalTags = document.getElementById('modalTags');
+  const modalClose = document.getElementById('modalClose');
+
+  function openModal(key){
+    const data = projectData[key];
+    if(!data) return;
+    modalTitle.textContent = data.title;
+    modalStack.textContent = data.stack;
+    modalDesc.textContent = data.desc;
+    modalFeatures.innerHTML = data.features.map(f => `<li>${f}</li>`).join('');
+    modalTags.innerHTML = data.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    modalClose.focus();
+  }
+
+  function closeModal(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-project]').forEach(card => {
+    card.addEventListener('click', () => openModal(card.getAttribute('data-project')));
+    card.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        openModal(card.getAttribute('data-project'));
+      }
+    });
+  });
+
+  modalClose.addEventListener('click', closeModal);
+  overlay.addEventListener('click', (e) => { if(e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
 </script>
 
 </body>
